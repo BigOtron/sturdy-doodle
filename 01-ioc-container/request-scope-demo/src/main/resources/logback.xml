@@ -1,0 +1,10 @@
+<configuration>
+    <!-- Boot's console defaults, so the plain (non-Boot) contexts in App log the same way. -->
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+    <root level="WARN">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+    <!-- App breaks two plain contexts on purpose; it prints the exception itself. -->
+    <logger name="org.springframework.context.annotation.AnnotationConfigApplicationContext" level="ERROR"/>
+</configuration>
